@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">邦邦桌宠</string>
+    <!-- 无障碍权限说明（系统设置里会显示给用户看） -->
+    <string name="ime_desc">键盘跟踪：只在弹出输入法时读取键盘上沿的位置，让桌宠跳到键盘上站着。不读取任何文字、不记录输入内容。</string>
+</resources>

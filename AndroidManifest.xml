@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  邦邦桌宠 · 安卓版清单（v3.4，2026-11-14 重构）
+  与旧版差别：minSdk 26（Android 8.0，由 aapt2 的 min-sdk-version 参数传入；v3.3 曾用 31，
+  结果用户手机装不上、报「解析包时出现问题」，说明那台机器低于 Android 12）、
+  versionCode 3、保留 specialUse 前台服务（Android 14 要求声明 subtype）。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.why.bangbangpet"
+    android:versionCode="45"
+    android:versionName="3.37">
+
+    <!-- 悬浮窗（桌宠本体） -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 前台服务保活 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- v3.31（用户：红框那条「邦邦桌宠」别留了）：去掉系统 ActionBar。
+         页面自己的渐变标题栏已经写了 app 名，系统那条只是重复，还多占 56dp。 -->
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 键盘落位校准页（v3.9，用户 m07160）：弹出输入法、拖线定落位 -->
+        <activity
+            android:name=".CalibrateActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible" />
+
+        <service
+            android:name=".PetService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating desktop pet overlay" />
+        </service>
+
+        <!-- 键盘监听（v3.6，用户 m06885）：只为拿输入法窗口的顶边，不读取窗口内容 -->
+        <service
+            android:name=".ImeWatcher"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/ime_watcher" />
+        </service>
+    </application>
+</manifest>

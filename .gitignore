@@ -1,0 +1,11 @@
+# 编译产物 / 本地暂存
+build/
+build.bak/
+bpp-build/
+*.apk
+
+# 签名密钥绝不入库
+*.keystore
+*.jks
+*.p12
+*.baksmali
